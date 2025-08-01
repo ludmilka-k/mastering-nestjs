@@ -79,7 +79,7 @@ export class AppController {
      */
   }
 
-  @Get(':id')
+  @Get('error/:id')
   fetchReq(@Req() req: Request, @Res() res: Response) {
     const { id } = req.params;
     const queryParams = req.query;
@@ -93,7 +93,7 @@ export class AppController {
     `);
   }
 
-  @Get(':id')
+  @Get('ok/:id')
   fetchQuery(
     @Param('id') id: string,
     @Query('name') name: string,
