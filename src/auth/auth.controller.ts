@@ -1,12 +1,4 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Param,
-  Post,
-  UsePipes,
-  ValidationPipe,
-} from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, UsePipes } from '@nestjs/common';
 import { AuthDto } from './authDto';
 import { PhoneAuth } from './customPipe/phoneAuth';
 import { CustomPipe } from './customPipe/customPipe';
@@ -14,7 +6,7 @@ import { CustomPipe } from './customPipe/customPipe';
 @Controller('auth')
 export class AuthController {
   @Post('register')
-  @UsePipes(ValidationPipe, PhoneAuth)
+  @UsePipes(PhoneAuth)
   register(@Body() userData: AuthDto) {
     return {
       data: userData,
@@ -22,7 +14,7 @@ export class AuthController {
   }
 
   @Post('login')
-  @UsePipes(new ValidationPipe(), new CustomPipe())
+  @UsePipes(new CustomPipe())
   loginUser(
     @Body('name') name: string,
     @Body('email') email: string,
