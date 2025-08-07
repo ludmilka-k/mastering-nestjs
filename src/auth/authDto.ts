@@ -4,10 +4,10 @@ import {
   IsEmail,
   IsEnum,
   IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsString,
   Length,
-  Matches,
   MaxLength,
   MinLength,
 } from 'class-validator';
@@ -52,9 +52,6 @@ export class AuthDto {
   dob: Date;
 
   @IsOptional()
-  @IsString()
-  @Matches(/^[0-9]{10,11}$/, {
-    message: 'Phone number must be exactly 10 or 11 digits',
-  })
-  phone: string;
+  @IsNumber()
+  phone: number;
 }
