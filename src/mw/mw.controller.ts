@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 import { Body, Get, Controller, Post, Req } from '@nestjs/common';
 
 @Controller('mw')
@@ -47,5 +48,20 @@ export class MwController {
   createMsg(@Body() msg: string) {
     console.log(msg);
     return 'Message received successfully';
+  }
+
+  @Post('convert')
+  createBody(@Body() body: any) {
+    return body;
+  }
+
+  @Post('multiple')
+  createMultipleData(@Body() data: any) {
+    return data;
+  }
+
+  @Post('global')
+  createData(@Body() data: any) {
+    return data;
   }
 }

@@ -15,6 +15,9 @@ import { LoggingMiddleware } from './middleware/logging.middleware';
 import { TokenMiddleware } from './middleware/token.middleware';
 import { ContentTypeMiddleware } from './middleware/content-type.middleware';
 import { MwController } from './mw/mw.controller';
+import { convertMiddleware } from './middleware/convert.middleware';
+import { RequestDetailsMiddleware } from './middleware/request-details/request-details.middleware';
+import { TimeStampMiddleware } from './middleware/time-stamp/time-stamp.middleware';
 
 @Module({
   imports: [ProductsModule],
@@ -40,5 +43,9 @@ export class AppModule implements NestModule {
       })
       // .forRoutes('mw/customer/*'); // Route Wildcards
       .forRoutes(MwController); // Controller-Driven route Middleware
+    consumer.apply(convertMiddleware).forRoutes('mw/convert');
+    consumer
+      .apply(RequestDetailsMiddleware, TimeStampMiddleware)
+      .forRoutes(MwController);
   }
 }
