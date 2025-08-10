@@ -47,5 +47,7 @@ export class AppModule implements NestModule {
     consumer
       .apply(RequestDetailsMiddleware, TimeStampMiddleware)
       .forRoutes(MwController);
+    consumer.apply(RequestDetailsMiddleware);
+    // .forRoutes({ path: '*', method: RequestMethod.ALL }); // Global using Middleware
   }
 }
