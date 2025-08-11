@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Observable } from 'rxjs';
 
@@ -8,10 +9,11 @@ export class AuthGuard implements CanActivate {
   canActivate(
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
-    const request = context.getArgByIndex(0);
-    const response = context.getArgByIndex(1);
-    console.log('request params', request.params);
-    console.log('Response Status Code: ', response.statusCode);
+    const [req, res] = context.getArgs();
+    console.log('req query', req.query);
+
+    res.cookie('cookie', 'testCookieValue');
+    console.log('Headers: ', JSON.stringify(res.getHeaders(), null, 2));
     return true;
   }
 }
