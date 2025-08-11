@@ -1,4 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-return */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   Body,
   Controller,
@@ -6,11 +9,13 @@ import {
   Param,
   Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../guards/auth/auth.guard';
 import { SwitchGuard } from '../guards/switch/switch.guard';
 import { GrdService } from './grd.service';
+import { ApiKeyGuard } from '../guards/api-key/api-key.guard';
 
 @Controller('grd')
 export class GrdController {
@@ -19,6 +24,14 @@ export class GrdController {
   @UseGuards(AuthGuard)
   getUsers() {
     return this.grdService.getUsers();
+  }
+
+  @Get('customer')
+  @UseGuards(ApiKeyGuard)
+  getCustomer(@Req() req: any) {
+    const data = req.customer;
+    const { apiKey, ...customerData } = data;
+    return `${data.name} data: ${JSON.stringify(customerData, null, 2)}`;
   }
 
   @Get('switch')
