@@ -9,6 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../guards/auth/auth.guard';
+import { SwitchGuard } from '../guards/switch/switch.guard';
 import { GrdService } from './grd.service';
 
 @Controller('grd')
@@ -18,6 +19,12 @@ export class GrdController {
   @UseGuards(AuthGuard)
   getUsers() {
     return this.grdService.getUsers();
+  }
+
+  @Get('switch')
+  @UseGuards(SwitchGuard)
+  getData() {
+    return 'Access Granted';
   }
 
   @Get(':id/:name')
