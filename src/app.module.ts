@@ -23,6 +23,7 @@ import { UserService } from './user/user.service';
 import { UserController } from './user/user.controller';
 import { GrdController } from './grd/grd.controller';
 import { AuthGuard } from './guards/auth/auth.guard';
+import { GrdService } from './grd/grd.service';
 
 @Module({
   imports: [ProductsModule],
@@ -35,7 +36,7 @@ import { AuthGuard } from './guards/auth/auth.guard';
     UserController,
     GrdController,
   ],
-  providers: [AppService, ProductsService, UserService, AuthGuard],
+  providers: [AppService, ProductsService, UserService, AuthGuard, GrdService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

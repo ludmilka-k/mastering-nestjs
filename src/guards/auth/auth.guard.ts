@@ -1,19 +1,24 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { Observable } from 'rxjs';
+import { GrdController } from '../../grd/grd.controller';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
   canActivate(
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
-    const [req, res] = context.getArgs();
-    console.log('req query', req.query);
-
-    res.cookie('cookie', 'testCookieValue');
-    console.log('Headers: ', JSON.stringify(res.getHeaders(), null, 2));
+    //  Limit controller access
+    const controller = context.getClass();
+    if (controller !== GrdController) {
+      throw new UnauthorizedException(
+        'This route is only accessible from the GrdController',
+      );
+    }
     return true;
   }
 }

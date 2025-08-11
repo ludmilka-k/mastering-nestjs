@@ -9,9 +9,17 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../guards/auth/auth.guard';
+import { GrdService } from './grd.service';
 
 @Controller('grd')
 export class GrdController {
+  constructor(private readonly grdService: GrdService) {}
+  @Get('users')
+  @UseGuards(AuthGuard)
+  getUsers() {
+    return this.grdService.getUsers();
+  }
+
   @Get(':id/:name')
   @UseGuards(AuthGuard)
   getValue(
