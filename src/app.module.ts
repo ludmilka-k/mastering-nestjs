@@ -17,7 +17,10 @@ import { ContentTypeMiddleware } from './middleware/content-type.middleware';
 import { MwController } from './mw/mw.controller';
 import { convertMiddleware } from './middleware/convert.middleware';
 import { RequestDetailsMiddleware } from './middleware/request-details/request-details.middleware';
+import { UserLoggingMiddleware } from './middleware/user-logging/user-logging.middleware';
 import { TimeStampMiddleware } from './middleware/time-stamp/time-stamp.middleware';
+import { UserService } from './user/user.service';
+import { UserController } from './user/user.controller';
 
 @Module({
   imports: [ProductsModule],
@@ -27,11 +30,13 @@ import { TimeStampMiddleware } from './middleware/time-stamp/time-stamp.middlewa
     PipesController,
     AuthController,
     MwController,
+    UserController,
   ],
-  providers: [AppService, ProductsService],
+  providers: [AppService, ProductsService, UserService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
+    consumer.apply(UserLoggingMiddleware).forRoutes('user');
     consumer.apply(LoggingMiddleware).forRoutes('*'); // All
     consumer.apply(TokenMiddleware).forRoutes('mw/getToken'); // Route-specific Middleware
     consumer.apply(ContentTypeMiddleware).forRoutes('mw/client');
