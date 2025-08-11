@@ -21,6 +21,8 @@ import { UserLoggingMiddleware } from './middleware/user-logging/user-logging.mi
 import { TimeStampMiddleware } from './middleware/time-stamp/time-stamp.middleware';
 import { UserService } from './user/user.service';
 import { UserController } from './user/user.controller';
+import { GrdController } from './grd/grd.controller';
+import { AuthGuard } from './guards/auth/auth.guard';
 
 @Module({
   imports: [ProductsModule],
@@ -31,8 +33,9 @@ import { UserController } from './user/user.controller';
     AuthController,
     MwController,
     UserController,
+    GrdController,
   ],
-  providers: [AppService, ProductsService, UserService],
+  providers: [AppService, ProductsService, UserService, AuthGuard],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
