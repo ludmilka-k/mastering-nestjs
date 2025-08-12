@@ -32,7 +32,7 @@ export class GrdController {
 
   @Get('customer')
   // @SetMetadata('roles', ['admin']) // Custom metadata
-  @Roles(Role.ADMIN) // Custom decorator
+  @Roles(Role.ADMIN, Role.USER) // Custom decorator
   @UseGuards(RoleGuard)
   getCustomer(@Req() req: any) {
     const data = req.customer;
@@ -60,5 +60,13 @@ export class GrdController {
   @UseGuards(AuthGuard)
   create(@Body() data: any) {
     return data;
+  }
+
+  @Post('add')
+  @UseGuards(RoleGuard)
+  @Roles(Role.ADMIN)
+  add(@Body() customerData: any) {
+    this.grdService.addCustomer(customerData);
+    return 'Successfully Added';
   }
 }

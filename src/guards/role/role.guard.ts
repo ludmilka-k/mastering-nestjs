@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { Reflector } from '@nestjs/core';
+import { Role } from '../../enum/roles.enum';
 
 @Injectable()
 export class RoleGuard implements CanActivate {
@@ -16,10 +17,20 @@ export class RoleGuard implements CanActivate {
   canActivate(
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
-    const role = this.reflector.get('roles', context.getHandler());
+    const role = this.reflector.get<Role[]>('roles', context.getHandler());
 
-    if (!role || !role.includes('admin')) {
-      throw new ForbiddenException('Access denied for non-admin users');
+    if (!role) {
+      return true; // allow non-admin access certain route
+    }
+
+    const { customer } = context.switchToHttp().getRequest();
+    if (!customer || !customer.role) {
+      throw new ForbiddenException('Customer roles are missing');
+    }
+
+    const hasRole = role.some((roles) => customer.role.includes(roles));
+    if (!hasRole) {
+      throw new ForbiddenException('Access denied');
     }
     return true;
   }
