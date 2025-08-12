@@ -27,6 +27,7 @@ import { GrdService } from './grd/grd.service';
 import { APP_GUARD } from '@nestjs/core';
 import { ApiKeyGuard } from './guards/api-key/api-key.guard';
 import { RoleGuard } from './guards/role/role.guard';
+import { ItcController } from './itc/itc.controller';
 
 @Module({
   imports: [ProductsModule],
@@ -38,6 +39,7 @@ import { RoleGuard } from './guards/role/role.guard';
     MwController,
     UserController,
     GrdController,
+    ItcController,
   ],
   providers: [
     AppService,
