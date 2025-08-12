@@ -16,6 +16,7 @@ import { AuthGuard } from '../guards/auth/auth.guard';
 import { SwitchGuard } from '../guards/switch/switch.guard';
 import { GrdService } from './grd.service';
 import { ApiKeyGuard } from '../guards/api-key/api-key.guard';
+import { RoleGuard } from '../guards/role/role.guard';
 
 @Controller('grd')
 export class GrdController {
@@ -27,7 +28,7 @@ export class GrdController {
   }
 
   @Get('customer')
-  @UseGuards(ApiKeyGuard)
+  @UseGuards(ApiKeyGuard, RoleGuard)
   getCustomer(@Req() req: any) {
     const data = req.customer;
     const { apiKey, ...customerData } = data;
