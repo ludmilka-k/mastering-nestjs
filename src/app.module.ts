@@ -24,6 +24,9 @@ import { UserController } from './user/user.controller';
 import { GrdController } from './grd/grd.controller';
 import { AuthGuard } from './guards/auth/auth.guard';
 import { GrdService } from './grd/grd.service';
+import { APP_GUARD } from '@nestjs/core';
+import { ApiKeyGuard } from './guards/api-key/api-key.guard';
+import { RoleGuard } from './guards/role/role.guard';
 
 @Module({
   imports: [ProductsModule],
@@ -36,7 +39,23 @@ import { GrdService } from './grd/grd.service';
     UserController,
     GrdController,
   ],
-  providers: [AppService, ProductsService, UserService, AuthGuard, GrdService],
+  providers: [
+    AppService,
+    ProductsService,
+    UserService,
+    AuthGuard,
+    GrdService,
+    ApiKeyGuard,
+    RoleGuard,
+    {
+      provide: APP_GUARD, // Token
+      useClass: ApiKeyGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RoleGuard,
+    },
+  ],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
