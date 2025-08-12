@@ -17,8 +17,11 @@ import { SwitchGuard } from '../guards/switch/switch.guard';
 import { GrdService } from './grd.service';
 import { ApiKeyGuard } from '../guards/api-key/api-key.guard';
 import { RoleGuard } from '../guards/role/role.guard';
+import { Roles } from '../customDecorators/roles.decorator';
+import { Role } from '../enum/roles.enum';
 
 @Controller('grd')
+@UseGuards(ApiKeyGuard)
 export class GrdController {
   constructor(private readonly grdService: GrdService) {}
   @Get('users')
@@ -28,7 +31,9 @@ export class GrdController {
   }
 
   @Get('customer')
-  @UseGuards(ApiKeyGuard, RoleGuard)
+  // @SetMetadata('roles', ['admin']) // Custom metadata
+  @Roles(Role.ADMIN) // Custom decorator
+  @UseGuards(RoleGuard)
   getCustomer(@Req() req: any) {
     const data = req.customer;
     const { apiKey, ...customerData } = data;
