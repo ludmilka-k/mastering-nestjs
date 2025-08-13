@@ -28,6 +28,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { ApiKeyGuard } from './guards/api-key/api-key.guard';
 import { RoleGuard } from './guards/role/role.guard';
 import { ItcController } from './itc/itc.controller';
+import { ItcService } from './itc/itc.service';
 
 @Module({
   imports: [ProductsModule],
@@ -57,6 +58,7 @@ import { ItcController } from './itc/itc.controller';
       provide: APP_GUARD,
       useClass: RoleGuard,
     },
+    ItcService,
   ],
 })
 export class AppModule implements NestModule {

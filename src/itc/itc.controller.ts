@@ -1,9 +1,18 @@
-import { Controller, Get, UseInterceptors } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  UseInterceptors,
+} from '@nestjs/common';
 import { TestInterceptor } from '../interceptors/test/test.interceptor';
 import { ResponseTransformInterceptor } from '../interceptors/response-transform/response-transform.interceptor';
+import { ItcService } from './itc.service';
+import { UserDataTransformInterceptor } from '../interceptors/user-data-transform/user-data-transform.interceptor';
 
 @Controller('itc')
 export class ItcController {
+  constructor(private readonly itcService: ItcService) {}
   @Get('all')
   @UseInterceptors(TestInterceptor)
   getAll() {
@@ -14,5 +23,15 @@ export class ItcController {
   @UseInterceptors(ResponseTransformInterceptor)
   getData() {
     return { message: 'This is the response data' };
+  }
+
+  @Get(':id')
+  @UseInterceptors(UserDataTransformInterceptor)
+  findOne(@Param('id') id: string) {
+    const user = this.itcService.findOne(+id);
+    if (!user) {
+      throw new NotFoundException('Invalid id');
+    }
+    return user;
   }
 }
