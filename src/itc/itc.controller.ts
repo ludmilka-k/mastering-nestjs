@@ -11,6 +11,7 @@ import { TestInterceptor } from '../interceptors/test/test.interceptor';
 import { ResponseTransformInterceptor } from '../interceptors/response-transform/response-transform.interceptor';
 import { ItcService } from './itc.service';
 import { UserDataTransformInterceptor } from '../interceptors/user-data-transform/user-data-transform.interceptor';
+import { AuthInterceptor } from '../interceptors/auth/auth.interceptor';
 
 @Controller('itc')
 export class ItcController {
@@ -28,7 +29,7 @@ export class ItcController {
   }
 
   @Get(':id')
-  @UseInterceptors(UserDataTransformInterceptor)
+  @UseInterceptors(AuthInterceptor, UserDataTransformInterceptor)
   findOne(@Param('id') id: string) {
     const user = this.itcService.findOne(+id);
     if (!user) {
