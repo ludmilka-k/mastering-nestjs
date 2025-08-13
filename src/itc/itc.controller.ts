@@ -1,8 +1,10 @@
 import {
+  Body,
   Controller,
   Get,
   NotFoundException,
   Param,
+  Post,
   UseInterceptors,
 } from '@nestjs/common';
 import { TestInterceptor } from '../interceptors/test/test.interceptor';
@@ -33,5 +35,12 @@ export class ItcController {
       throw new NotFoundException('Invalid id');
     }
     return user;
+  }
+
+  @Post('create')
+  @UseInterceptors(UserDataTransformInterceptor)
+  create(@Body() userData: any) {
+    this.itcService.addUser(userData);
+    return 'User added successfully';
   }
 }

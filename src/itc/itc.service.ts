@@ -1,8 +1,14 @@
 import { Injectable } from '@nestjs/common';
 
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+  password: string;
+}
 @Injectable()
 export class ItcService {
-  private users = [
+  private users: User[] = [
     {
       id: 1,
       name: 'UserA',
@@ -25,5 +31,9 @@ export class ItcService {
 
   findOne(id: number) {
     return this.users.find((user) => user.id === id);
+  }
+
+  addUser(user: any) {
+    return this.users.push(user);
   }
 }

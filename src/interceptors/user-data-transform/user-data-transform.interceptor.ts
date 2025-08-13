@@ -1,7 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import {
+  BadRequestException,
   CallHandler,
   ExecutionContext,
   Injectable,
@@ -13,6 +15,17 @@ import { catchError, map, Observable, throwError } from 'rxjs';
 @Injectable()
 export class UserDataTransformInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
+    const req = context.switchToHttp().getRequest();
+    if (req.method === 'POST') {
+      const { id, name, email, password } = req.body;
+
+      if (!id || !name || !email || !password) {
+        throw new BadRequestException(
+          'A field value is missing, please check again',
+        );
+      }
+    }
+
     return next.handle().pipe(
       map((data) => {
         if (Array.isArray(data)) {
@@ -22,9 +35,9 @@ export class UserDataTransformInterceptor implements NestInterceptor {
         }
         return data;
       }),
-      // catchError(() =>
-      //   throwError(() => new NotFoundException('Please give a valid id')),
-      // ),
+      catchError(() =>
+        throwError(() => new NotFoundException('Please give a valid id')),
+      ),
     );
   }
 
