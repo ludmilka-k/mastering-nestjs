@@ -24,11 +24,12 @@ import { UserController } from './user/user.controller';
 import { GrdController } from './grd/grd.controller';
 import { AuthGuard } from './guards/auth/auth.guard';
 import { GrdService } from './grd/grd.service';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ApiKeyGuard } from './guards/api-key/api-key.guard';
 import { RoleGuard } from './guards/role/role.guard';
 import { ItcController } from './itc/itc.controller';
 import { ItcService } from './itc/itc.service';
+import { AuthInterceptor } from './interceptors/auth/auth.interceptor';
 
 @Module({
   imports: [ProductsModule],
@@ -46,8 +47,9 @@ import { ItcService } from './itc/itc.service';
     AppService,
     ProductsService,
     UserService,
-    AuthGuard,
     GrdService,
+    ItcService,
+    AuthGuard,
     ApiKeyGuard,
     RoleGuard,
     {
@@ -58,7 +60,10 @@ import { ItcService } from './itc/itc.service';
       provide: APP_GUARD,
       useClass: RoleGuard,
     },
-    ItcService,
+    // {
+    //   provide: APP_INTERCEPTOR,
+    //   useClass: AuthInterceptor,
+    // },
   ],
 })
 export class AppModule implements NestModule {

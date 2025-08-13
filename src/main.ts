@@ -4,6 +4,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { GrdService } from './grd/grd.service';
 import { RoleGuard } from './guards/role/role.guard';
 import { ApiKeyGuard } from './guards/api-key/api-key.guard';
+import { UserDataTransformInterceptor } from './interceptors/user-data-transform/user-data-transform.interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -17,6 +18,7 @@ async function bootstrap() {
   );
 
   app.useGlobalGuards(new RoleGuard(reflector), new ApiKeyGuard(grdService));
+  app.useGlobalInterceptors(new UserDataTransformInterceptor());
 
   await app.listen(process.env.PORT ?? 3000);
 }
