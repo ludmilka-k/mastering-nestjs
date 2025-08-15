@@ -1,0 +1,252 @@
+////CONTROLLERS/////
+### Get Products
+GET http://localhost:3000/products
+
+### Get Product by ID
+GET http://localhost:3000/products/81636a6009
+
+### Insert Prodact
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+    "title": "Product Next",
+    "description": "This is Product Next",
+    "price": 45.70
+}
+
+### Update Prodact
+PUT http://localhost:3000/products/52fbe57d
+Content-Type: application/json
+
+{
+  "title": "Newest Product Nest",
+  "price": 85.70
+}
+
+### Partial Update
+PATCH http://localhost:3000/products/81636a6009
+Content-Type: application/json
+
+{
+  "description": "This is Latest product Nest"
+}
+
+### Remove Prodact
+DELETE http://localhost:3000/products/ce8bf96746
+
+////PIPES////
+### Get Int
+GET http://localhost:3000/pipes/12/int/
+
+### Get Float
+GET http://localhost:3000/pipes/12.123/float/
+
+### Get Boolean
+GET http://localhost:3000/pipes/12/bool/?isActive=true
+
+### Get Array
+GET http://localhost:3000/pipes/12/array/?num=1,2,3
+
+### Get UUID
+GET http://localhost:3000/pipes/f47ac10b-58cc-4372-a567-0e02b2c3d479/uuid/
+
+### POST register
+POST http://localhost:3000/auth/register
+Content-Type: application/x-www-form-urlencoded
+
+name=&email=example%40gmail.com&password=exsample123
+
+### Validation Pipe
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "UserA",
+  "email": "example@gmail.com",
+  "password": "abc12345",
+  "country": "UA",
+  "city": "Kyiv",
+  "dob": "2000-12-06T00:00:00",
+  "phone": 1234567890
+}
+
+### Custom Pipe
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "name": "UserA",
+  "email": "example@gmail.com",
+  "dob": "2000-12-06T06:00:00"
+}
+
+### Get ID(custom pipe)
+GET http://localhost:3000/auth/login/4
+
+////MIDDLEWARE////
+### Create msg(mw)
+POST http://localhost:3000/mw
+Content-Type: application/json
+
+{
+  "msg": "Testing middleware"
+}
+
+### Get Token
+GET http://localhost:3000/mw
+Authorization: randomToken2
+
+### Check Token
+GET http://localhost:3000/mw/getToken
+Authorization: randomToken3
+
+### Ckeck ContentType
+GET http://localhost:3000/mw/client
+Content-Type: application/json
+
+### Ckeck ContentType (route/*)
+POST http://localhost:3000/mw/customer/route3
+Content-Type: application/json
+
+### Ckeck ContentType (exclude-middleware)
+GET http://localhost:3000/mw/customer/route2
+Content-Type: application/esmascript
+
+### Create Body
+POST http://localhost:3000/mw/convert
+Content-Type: application/json
+
+{
+  "id": "101",
+  "name": "EmployeeX",
+  "dept": "IT"
+}
+
+### Create Data
+POST http://localhost:3000/mw/multiple
+Content-Type: application/json
+
+{
+  "id": "1",
+  "name": "UserA",
+  "role": "customer"
+}
+
+### Use global
+POST http://localhost:3000/mw/global
+Content-Type: application/json
+
+{
+  "id": "2",
+  "name": "UserX",
+  "role": "admin"
+}
+
+### User logging
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+  "name": "NewUserX",
+  "password": "abcde12345"
+}
+
+###  Get User
+GET http://localhost:3000/user
+
+////GUARDS////
+### Create Body(ArgByIndex)
+POST http://localhost:3000/grd/create
+Content-Type: application/json
+
+{
+  "id": "1",
+  "name": "UserA"
+}
+
+### Get Value(Args[])
+GET http://localhost:3000/grd/101/UserA?dert=IT
+
+### Get Users(Limit controller access)
+GET http://localhost:3000/grd/users
+
+### Get Data(swithToHttp)
+GET http://localhost:3000/grd/switch
+Authorization: Valid_Token
+
+### ApiKey(multiple)
+GET http://localhost:3000/grd/customer
+api_key: userB102
+
+### Add Customer
+POST http://localhost:3000/grd/add
+Content-Type: application/json
+api_key: userB102
+
+{
+  "apiKey": "userE105",
+  "name": "UserF",
+  "email": "userF@example.com",
+  "role": ["user"]
+}
+
+### Get
+GET http://localhost:3000
+
+////INTERCEPTOPS////
+### Get All( api_key by previous guard)
+GET http://localhost:3000/itc/all
+api_key: userB102
+
+### Get Data
+GET http://localhost:3000/itc/get
+api_key: userA101
+
+### Find One(hid password)
+GET http://localhost:3000/itc/1
+api_key: userA101
+Authorization: secretKey1
+
+### Add User
+POST http://localhost:3000/itc/create
+Content-Type: application/json
+api_key: userA101
+
+{
+  "id": 4,
+  "name": "UserD",
+  "email": "userD@example.com",
+  "password": "secretKey4"
+}
+
+### Get
+GET http://localhost:3000
+
+////MYSQL////
+### MySQL Create Product
+POST http://localhost:3000/mysql/product/create
+Content-Type: application/json
+
+{
+  "productname": "Mango",
+  "price": 15.00
+}
+
+### MySQL getAll
+GET http://localhost:3000/mysql/product/getAll
+
+### MySQL getOne
+GET http://localhost:3000/mysql/product/getOne/1
+
+### MySQL Update Product
+PUT http://localhost:3000/mysql/product/update/3
+Content-Type: application/json
+
+{
+  "productname": "Mango",
+  "price": 16.00
+}
+
+### MySQL Delete Product
+DELETE http://localhost:3000/mysql/product/delete/2
