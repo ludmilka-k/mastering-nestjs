@@ -34,7 +34,7 @@
                             <h4 class="card-title fw-light"><%="$"+product.price  %></h4>
                         </div>
                         <div>
-                            <a href="#" class="btn btn-outline-dark mx-1 mt-4 edit-buttons hover-yellow">
+                            <a href="/mystore/edit-product/<%= product.id %>" class="btn btn-outline-dark mx-1 mt-4 edit-buttons hover-yellow">
                                 <i class="bi bi-pencil-fill"></i>
                             </a>
                             <a href="#" class="btn btn-outline-dark mx-1 mt-4 edit-buttons hover-red">
@@ -44,6 +44,13 @@
                     </div>
                 </div>
                 <% } %>
+            <% } else { %>
+                <div class="m-5 p-5">
+                    <h1 class="display-2 text-muted">No Product Available</h1>
+                    <a href="/mystore/add-product" class="btn btn-outline-dark fs-4 my-3">
+                        <i class="bi bi-cart-plus-fill p-1"></i> Add Product
+                    </a>
+                </div>
             <% } %>
         </div>
     </div>
