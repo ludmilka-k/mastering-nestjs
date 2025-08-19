@@ -1,4 +1,4 @@
-import { NestFactory} from '@nestjs/core';
+import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 // import { GrdService } from './grd/grd.service';
@@ -20,6 +20,7 @@ async function bootstrap() {
   );
 
   app.setBaseViewsDir(join(__dirname, '..', 'views'));
+  app.useStaticAssets(join(__dirname, '..', 'public'));
   app.setViewEngine('ejs');
 
   // app.useGlobalGuards(new RoleGuard(reflector), new ApiKeyGuard(grdService));

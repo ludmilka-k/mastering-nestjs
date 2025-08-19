@@ -21,7 +21,7 @@ export class AppController {
   @Get('mystore')
   @Render('home')
   renderPage() {
-    return { message: 'Welcome to the Home Page' };
+    return { products };
   }
 
   @Get()
