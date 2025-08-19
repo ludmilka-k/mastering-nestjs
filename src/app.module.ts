@@ -24,7 +24,7 @@ import { UserController } from './user/user.controller';
 import { GrdController } from './grd/grd.controller';
 import { AuthGuard } from './guards/auth/auth.guard';
 import { GrdService } from './grd/grd.service';
-import { APP_GUARD } from '@nestjs/core';
+// import { APP_GUARD } from '@nestjs/core';
 import { ApiKeyGuard } from './guards/api-key/api-key.guard';
 import { RoleGuard } from './guards/role/role.guard';
 import { ItcController } from './itc/itc.controller';
@@ -67,14 +67,14 @@ import { ProductModule } from './mysql/product/product.module';
     AuthGuard,
     ApiKeyGuard,
     RoleGuard,
-    {
-      provide: APP_GUARD, // Token
-      useClass: ApiKeyGuard,
-    },
-    {
-      provide: APP_GUARD,
-      useClass: RoleGuard,
-    },
+    // {
+    //   provide: APP_GUARD, // Token
+    //   useClass: ApiKeyGuard,
+    // },
+    // {
+    //   provide: APP_GUARD,
+    //   useClass: RoleGuard,
+    // },
     // {
     //   provide: APP_INTERCEPTOR,
     //   useClass: AuthInterceptor,

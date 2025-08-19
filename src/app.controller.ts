@@ -6,15 +6,23 @@ import {
   HttpStatus,
   Param,
   Query,
+  Render,
   Req,
   Res,
 } from '@nestjs/common';
 import { AppService } from './app.service';
 import { Request, Response } from 'express';
+import { products } from './mysql/product/product';
 
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
+
+  @Get('mystore')
+  @Render('home')
+  renderPage() {
+    return { message: 'Welcome to the Home Page' };
+  }
 
   @Get()
   @Header('Content-Type', 'text/html')

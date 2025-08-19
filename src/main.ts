@@ -1,15 +1,17 @@
-import { NestFactory, Reflector } from '@nestjs/core';
+import { NestFactory} from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
-import { GrdService } from './grd/grd.service';
-import { RoleGuard } from './guards/role/role.guard';
-import { ApiKeyGuard } from './guards/api-key/api-key.guard';
+// import { GrdService } from './grd/grd.service';
+// import { RoleGuard } from './guards/role/role.guard';
+// import { ApiKeyGuard } from './guards/api-key/api-key.guard';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { join } from 'path';
 // import { UserDataTransformInterceptor } from './interceptors/user-data-transform/user-data-transform.interceptor';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  const reflector = app.get(Reflector);
-  const grdService = app.get(GrdService);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // const reflector = app.get(Reflector);
+  // const grdService = app.get(GrdService);
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -17,7 +19,10 @@ async function bootstrap() {
     }),
   );
 
-  app.useGlobalGuards(new RoleGuard(reflector), new ApiKeyGuard(grdService));
+  app.setBaseViewsDir(join(__dirname, '..', 'views'));
+  app.setViewEngine('ejs');
+
+  // app.useGlobalGuards(new RoleGuard(reflector), new ApiKeyGuard(grdService));
   // app.useGlobalInterceptors(new UserDataTransformInterceptor());
 
   await app.listen(process.env.PORT ?? 3000);
