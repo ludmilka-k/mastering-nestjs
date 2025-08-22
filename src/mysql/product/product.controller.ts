@@ -7,41 +7,75 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  Redirect,
+  Render,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ProductService } from './product.service';
 import { ProductDTO } from '../dto/product.dto';
-import { Product } from '../entities/product';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
 
 @Controller('/mysql/product')
 export class ProductController {
   constructor(private productService: ProductService) {}
 
-  @Get('getAll')
-  async GetAll() {
-    return await this.productService.getAll();
-  }
-
   @Get('getOne/:id')
-  async getOne(@Param('id', ParseIntPipe) id: number): Promise<Product> {
-    return await this.productService.getOne(id);
+  @Render('edit-product')
+  async getOne(@Param('id', ParseIntPipe) id: number) {
+    const product = await this.productService.getOne(id);
+    return { product };
   }
 
   @Post('create')
-  async addProduct(@Body() productData: ProductDTO) {
-    await this.productService.addProduct(productData);
-    return 'Product added to database successfully';
+  @Redirect('/mystore/home')
+  @UseInterceptors(
+    FileInterceptor('image', {
+      storage: diskStorage({
+        destination: './public/uploads',
+        filename: (req, file, cb) => {
+          cb(null, new Date().toISOString() + file.originalname);
+        },
+      }),
+    }),
+  )
+  async addProduct(
+    @Body() productData: ProductDTO,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    console.log('File: ', file);
+    if (file) {
+      productData.image = file.filename;
+    }
+    return await this.productService.addProduct(productData);
   }
 
   @Put('update/:id')
+  @Redirect('/mystore/home')
+  @UseInterceptors(
+    FileInterceptor('image', {
+      storage: diskStorage({
+        destination: './public/uploads',
+        filename: (req, file, cb) => {
+          cb(null, new Date().toISOString() + file.originalname);
+        },
+      }),
+    }),
+  )
   async updateProduct(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateData: ProductDTO,
+    @UploadedFile() file: Express.Multer.File,
   ) {
-    await this.productService.updateProduct(id, updateData);
-    return 'Product updated successfully';
+    if (file) {
+      updateData.image = file.filename;
+    }
+    return await this.productService.updateProduct(id, updateData);
   }
 
   @Delete('delete/:id')
+  @Redirect('/mystore/home')
   async deleteProduct(@Param('id', ParseIntPipe) id: number) {
     await this.productService.deleteProduct(id);
     return 'Product deleted successfully';

@@ -1,10 +1,12 @@
-import { IsNotEmpty, IsString, Min } from 'class-validator';
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class ProductDTO {
   @IsString()
   @IsNotEmpty({ message: 'Please, define a product name' })
   productname: string;
 
-  @Min(0.01, { message: 'Price must be greater than 0' })
+  // @Min(0.01, { message: 'Price must be greater than 0' })
   price: number;
+
+  image: string;
 }

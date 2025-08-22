@@ -4,7 +4,6 @@ import {
   Header,
   HttpCode,
   HttpStatus,
-  NotFoundException,
   Param,
   Query,
   Render,
@@ -13,15 +12,20 @@ import {
 } from '@nestjs/common';
 import { AppService } from './app.service';
 import { Request, Response } from 'express';
-import { products } from './mysql/product/product';
+import { ProductService } from './mysql/product/product.service';
+// import { products } from './mysql/product/product'; // hard-corded data
 
 @Controller('mystore')
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(
+    private readonly appService: AppService,
+    private readonly productService: ProductService,
+  ) {}
 
   @Get('home')
   @Render('home')
-  renderPage() {
+  async renderPage() {
+    const products = await this.productService.getAll();
     return { products };
   }
 
@@ -29,17 +33,6 @@ export class AppController {
   @Render('add-product')
   renderAddProductPage() {
     return null;
-  }
-
-  @Get('edit-product/:id')
-  @Render('edit-product')
-  renderEditProductPage(@Param('id') id: string) {
-    const product = products.find((p) => p.id === parseInt(id));
-    if (product) {
-      return { product };
-    } else {
-      throw new NotFoundException('Product not  found');
-    }
   }
 
   @Get()

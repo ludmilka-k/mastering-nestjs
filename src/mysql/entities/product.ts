@@ -10,11 +10,14 @@ export class Product {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column('varchar', { nullable: false, length: 100 })
+  @Column({ type: 'varchar', nullable: false, length: 100 })
   productname: string;
 
-  @Column('decimal', { nullable: false })
+  @Column({ type: 'int', nullable: false })
   price: number;
+
+  @Column({ type: 'varchar', length: 255, nullable: false })
+  image: string;
 
   @CreateDateColumn()
   created_at: Date;
