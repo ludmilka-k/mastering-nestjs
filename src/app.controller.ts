@@ -35,6 +35,12 @@ export class AppController {
     return null;
   }
 
+  @Get('sign-up')
+  @Render('sign-up')
+  renderSignUpPage() {
+    return null;
+  }
+
   @Get()
   @Header('Content-Type', 'text/html')
   getHello(): string {
