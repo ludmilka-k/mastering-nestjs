@@ -4,7 +4,6 @@ import { User } from '../entities/user';
 import { Repository } from 'typeorm';
 import { UserDTO } from 'src/mysql/dto/user.dto';
 
-
 @Injectable()
 export class UserService {
   constructor(
