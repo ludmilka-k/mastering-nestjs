@@ -32,6 +32,8 @@ import { ItcService } from './itc/itc.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Product } from './mysql/entities/product';
 import { ProductModule } from './mysql/product/product.module';
+import { UserModule } from './mysql/user/user.module';
+import { User } from './mysql/entities/user';
 
 @Module({
   imports: [
@@ -42,11 +44,12 @@ import { ProductModule } from './mysql/product/product.module';
       username: 'root',
       password: '',
       database: 'nestmysql',
-      entities: [Product],
+      entities: [Product, User],
       synchronize: true,
     }),
     ProductsModule,
     ProductModule,
+    UserModule,
   ],
   controllers: [
     AppController,
