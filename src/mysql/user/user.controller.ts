@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Post, Redirect, Render } from '@nestjs/common';
+import { Body, Controller, Get, Post, Redirect, Render, Res } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserDTO } from 'src/mysql/dto/user.dto';
+import { Response } from 'express';
 
 @Controller('/mysql/user')
 export class UserController {
@@ -16,5 +17,19 @@ export class UserController {
   @Redirect('/mystore/home')
   async signUp(@Body() newUser: UserDTO) {
     return await this.userService.createUser(newUser);
+  }
+
+  @Post('login')
+  async userLogin(@Body() body: UserDTO, @Res() res: Response) {
+    const { username, password } = body;
+
+    const user = await this.userService.findUserByUsername(username);
+    if (user && user.password === password) {
+      res.cookie('isLoggedIn', 'true');
+      return res.redirect('/mystore/home');
+    } else {
+      res.cookie('isLoggedIn', 'false');
+      return res.redirect('/mysql/user/login');
+    }
   }
 }
