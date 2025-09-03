@@ -5,11 +5,12 @@ import {
   Post,
   Redirect,
   Render,
+  Req,
   Res,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserDTO } from 'src/mysql/dto/user.dto';
-import { Response } from 'express';
+import { Request, Response } from 'express';
 
 @Controller('/mysql/user')
 export class UserController {
@@ -17,14 +18,15 @@ export class UserController {
 
   @Get('login')
   @Render('login')
-  renderLogin() {
-    return null;
+  renderLogin(@Req() req: Request) {
+    const isLoggedIn = req.session.isLoggedIn || 'false';
+    return { isLoggedIn };
   }
 
   @Get('logout')
   @Redirect('/mystore/home')
-  userLogout(@Res() res: Response) {
-    res.cookie('isLoggedIn', 'false');
+  userLogout(@Res() res: Response, @Req() req: Request) {
+    req.session.isLoggedIn = 'false';
   }
 
   @Post('sign-up')
@@ -34,15 +36,24 @@ export class UserController {
   }
 
   @Post('login')
-  async userLogin(@Body() body: UserDTO, @Res() res: Response) {
+  async userLogin(
+    @Body() body: UserDTO,
+    @Res() res: Response,
+    @Req() req: Request,
+  ) {
     const { username, password } = body;
 
     const user = await this.userService.findUserByUsername(username);
-    if (user && user.password === password) {
-      res.cookie('isLoggedIn', 'true');
-      return res.redirect('/mystore/home');
+    if (user) {
+      if (user.password === password) {
+        req.session.isLoggedIn = 'true';
+        return res.redirect('/mystore/home');
+      } else {
+        req.session.isLoggedIn = 'invalidPassword';
+        return res.redirect('/mysql/user/login');
+      }
     } else {
-      res.cookie('isLoggedIn', 'false');
+      req.session.isLoggedIn = 'invalidUsername';
       return res.redirect('/mysql/user/login');
     }
   }

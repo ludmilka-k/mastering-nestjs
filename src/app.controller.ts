@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import {
   Controller,
   Get,
@@ -27,22 +25,24 @@ export class AppController {
   @Get('home')
   @Render('home')
   async renderPage(@Req() req: Request) {
-    const cookie = req.cookies;
+    const isLoggedIn = req.session.isLoggedIn;
 
     const products = await this.productService.getAll();
-    return { products, isLoggedIn: cookie.isLoggedIn };
+    return { products, isLoggedIn };
   }
 
   @Get('add-product')
   @Render('add-product')
-  renderAddProductPage() {
-    return null;
+  renderAddProductPage(@Req() req: Request) {
+    const isLoggedIn = req.session.isLoggedIn;
+    return { isLoggedIn };
   }
 
   @Get('sign-up')
   @Render('sign-up')
-  renderSignUpPage() {
-    return null;
+  renderSignUpPage(@Req() req: Request) {
+    const isLoggedIn = req.session.isLoggedIn;
+    return { isLoggedIn };
   }
 
   @Get()
