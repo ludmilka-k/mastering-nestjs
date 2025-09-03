@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Post, Redirect, Render, Res } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  Redirect,
+  Render,
+  Res,
+} from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserDTO } from 'src/mysql/dto/user.dto';
 import { Response } from 'express';
@@ -11,6 +19,12 @@ export class UserController {
   @Render('login')
   renderLogin() {
     return null;
+  }
+
+  @Get('logout')
+  @Redirect('/mystore/home')
+  userLogout(@Res() res: Response) {
+    res.cookie('isLoggedIn', 'false');
   }
 
   @Post('sign-up')
