@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  InternalServerErrorException,
   Post,
   Redirect,
   Render,
@@ -26,7 +27,12 @@ export class UserController {
   @Get('logout')
   @Redirect('/mystore/home')
   userLogout(@Res() res: Response, @Req() req: Request) {
-    req.session.isLoggedIn = 'false';
+    req.session.destroy((err) => {
+      if (err) {
+        throw new InternalServerErrorException('Failed to destroy session');
+      }
+    });
+    res.clearCookie('connect.sid');
   }
 
   @Post('sign-up')
