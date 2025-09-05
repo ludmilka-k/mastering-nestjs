@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-require-imports */
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
@@ -10,6 +12,7 @@ import { join } from 'path';
 import * as methodOverride from 'method-override';
 import * as cookieParser from 'cookie-parser';
 import * as session from 'express-session';
+const MySQLStore = require('express-mysql-session')(session);
 // import { UserDataTransformInterceptor } from './interceptors/user-data-transform/user-data-transform.interceptor';
 
 async function bootstrap() {
@@ -26,11 +29,24 @@ async function bootstrap() {
   app.setBaseViewsDir(join(__dirname, '..', 'views'));
   app.useStaticAssets(join(__dirname, '..', 'public'));
   app.use(methodOverride('_method'));
+
+  const options = {
+    connectionLimit: 10,
+    host: 'localhost',
+    port: 3306,
+    user: 'root',
+    password: '',
+    database: 'nestmysql',
+    createDatabaseTable: true,
+  };
+  const sessionStore = new MySQLStore(options);
+
   app.use(
     session({
       secret: 'It is a secret',
       resave: false,
       saveUninitialized: false,
+      store: sessionStore,
     }),
   );
   app.use(cookieParser());
