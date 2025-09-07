@@ -4,6 +4,7 @@ import {
   Get,
   InternalServerErrorException,
   Post,
+  Query,
   Redirect,
   Render,
   Req,
@@ -19,9 +20,13 @@ export class UserController {
 
   @Get('login')
   @Render('login')
-  renderLogin(@Req() req: Request) {
+  renderLogin(
+    @Req() req: Request,
+    @Query('message') message: string,
+    @Query('username') username: string,
+  ) {
     const isLoggedIn = req.session.isLoggedIn || 'false';
-    return { isLoggedIn };
+    return { isLoggedIn, username, message };
   }
 
   @Get('logout')
@@ -53,14 +58,27 @@ export class UserController {
     if (user) {
       if (user.password === password) {
         req.session.isLoggedIn = 'true';
+        req.session.username = username;
+        req.session.message = '';
+        req.session.save((err) => {
+          console.error(err);
+        });
         return res.redirect('/mystore/home');
       } else {
         req.session.isLoggedIn = 'invalidPassword';
-        return res.redirect('/mysql/user/login');
+        req.session.destroy(() => {
+          return res.redirect(
+            `/mysql/user/login?message=Invalid password. Please try again&username=${username}`,
+          );
+        });
       }
     } else {
       req.session.isLoggedIn = 'invalidUsername';
-      return res.redirect('/mysql/user/login');
+      req.session.destroy(() => {
+        return res.redirect(
+          `/mysql/user/login?message=Not a registered user. Please sign up&username=${username}`,
+        );
+      });
     }
   }
 }
