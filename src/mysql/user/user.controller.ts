@@ -13,10 +13,14 @@ import {
 import { UserService } from './user.service';
 import { UserDTO } from 'src/mysql/dto/user.dto';
 import { Request, Response } from 'express';
+import { JwtService } from '@nestjs/jwt';
 
 @Controller('/mysql/user')
 export class UserController {
-  constructor(private readonly userService: UserService) {}
+  constructor(
+    private readonly userService: UserService,
+    private readonly jwtService: JwtService,
+  ) {}
 
   @Get('login')
   @Render('login')
@@ -57,15 +61,14 @@ export class UserController {
     const user = await this.userService.findUserByUsername(username);
     if (user) {
       if (user.password === password) {
-        req.session.isLoggedIn = 'true';
-        req.session.username = username;
-        req.session.message = '';
+        const token = this.jwtService.sign({ username });
+        req.session.token = token;
+
         req.session.save((err) => {
           console.error(err);
         });
         return res.redirect('/mystore/home');
       } else {
-        req.session.isLoggedIn = 'invalidPassword';
         req.session.destroy(() => {
           return res.redirect(
             `/mysql/user/login?message=Invalid password. Please try again&username=${username}`,
@@ -73,7 +76,6 @@ export class UserController {
         });
       }
     } else {
-      req.session.isLoggedIn = 'invalidUsername';
       req.session.destroy(() => {
         return res.redirect(
           `/mysql/user/login?message=Not a registered user. Please sign up&username=${username}`,

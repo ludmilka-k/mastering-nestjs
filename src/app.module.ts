@@ -34,6 +34,7 @@ import { Product } from './mysql/entities/product';
 import { ProductModule } from './mysql/product/product.module';
 import { UserModule } from './mysql/user/user.module';
 import { User } from './mysql/entities/user';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   imports: [
@@ -46,6 +47,10 @@ import { User } from './mysql/entities/user';
       database: 'nestmysql',
       entities: [Product, User],
       synchronize: true,
+    }),
+    JwtModule.register({
+      secret: 'It is a secret',
+      signOptions: { expiresIn: '1h' },
     }),
     ProductsModule,
     ProductModule,
