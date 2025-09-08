@@ -39,8 +39,8 @@ export class AppController {
 
   @Get('sign-up')
   @Render('sign-up')
-  renderSignUpPage(@Req() req: Request) {
-    return { isLoggedIn: global.isLoggedIn };
+  renderSignUpPage(@Req() req: Request, @Query('message') message: string) {
+    return { isLoggedIn: global.isLoggedIn, message };
   }
 
   @Get()

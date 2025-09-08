@@ -46,8 +46,26 @@ export class UserController {
 
   @Post('sign-up')
   @Redirect('/mystore/home')
-  async signUp(@Body() newUser: UserDTO) {
-    return await this.userService.createUser(newUser);
+  async signUp(@Body() newUser: UserDTO, @Res() res: Response) {
+    try {
+      const existingUser = await this.userService.findUserByUsername(
+        newUser.username,
+      );
+      if (existingUser) {
+        return res.redirect(
+          '/mystore/sign-up?message=User is already registered. Please choose a new username',
+        );
+      }
+      await this.userService.createUser(newUser);
+      return res.redirect(
+        '/mysql/user/login?message=Sign up successful. Please login',
+      );
+    } catch (err) {
+      console.error('Error during sign-up', err);
+      return res.redirect(
+        '/mystore/sign-up?message=Sign up failed. Please try again',
+      );
+    }
   }
 
   @Post('login')
