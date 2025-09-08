@@ -26,4 +26,8 @@ export class UserService {
   async findUserByUsername(username: string) {
     return await this.userRepository.findOne({ where: { username } });
   }
+
+  async comparePasswords(password: string, hashedPassword: string) {
+    return await bcrypt.compare(password, hashedPassword);
+  }
 }

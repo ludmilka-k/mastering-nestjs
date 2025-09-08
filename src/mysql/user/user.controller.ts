@@ -60,7 +60,12 @@ export class UserController {
 
     const user = await this.userService.findUserByUsername(username);
     if (user) {
-      if (user.password === password) {
+      const isMatch = await this.userService.comparePasswords(
+        password,
+        user.password,
+      );
+
+      if (isMatch) {
         const token = this.jwtService.sign({ username });
         req.session.token = token;
 
