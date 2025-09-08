@@ -96,8 +96,9 @@ export class AppModule implements NestModule {
       .apply(AuthMiddleware)
       .exclude(
         { path: 'mysql/user/login', method: RequestMethod.ALL },
-        { path: 'mysql/user/sign-up', method: RequestMethod.ALL },
+        { path: 'mystore/sign-up', method: RequestMethod.ALL },
         { path: 'mysql/user/logout', method: RequestMethod.ALL },
+        { path: 'mysql/user/sign-up', method: RequestMethod.POST },
       )
       .forRoutes('*');
     consumer.apply(UserLoggingMiddleware).forRoutes('user');
