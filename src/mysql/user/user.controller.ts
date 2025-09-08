@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import {
   Body,
   Controller,
@@ -29,8 +30,7 @@ export class UserController {
     @Query('message') message: string,
     @Query('username') username: string,
   ) {
-    const isLoggedIn = req.session.isLoggedIn || 'false';
-    return { isLoggedIn, username, message };
+    return { isLoggedIn: global.isLoggedIn, username, message };
   }
 
   @Get('logout')
