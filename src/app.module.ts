@@ -35,6 +35,7 @@ import { ProductModule } from './mysql/product/product.module';
 import { UserModule } from './mysql/user/user.module';
 import { User } from './mysql/entities/user';
 import { JwtModule } from '@nestjs/jwt';
+import { AuthMiddleware } from './mysql/middleware/auth/auth.middleware';
 
 @Module({
   imports: [
@@ -91,6 +92,14 @@ import { JwtModule } from '@nestjs/jwt';
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(AuthMiddleware)
+      .exclude(
+        { path: 'mysql/user/login', method: RequestMethod.ALL },
+        { path: 'mysql/user/sign-up', method: RequestMethod.ALL },
+        { path: 'mysql/user/logout', method: RequestMethod.ALL },
+      )
+      .forRoutes('*');
     consumer.apply(UserLoggingMiddleware).forRoutes('user');
     consumer.apply(LoggingMiddleware).forRoutes('*'); // All
     consumer.apply(TokenMiddleware).forRoutes('mw/getToken'); // Route-specific Middleware
